@@ -1,6 +1,6 @@
 # Print an optspec for argparse to handle cmd's options that are independent of any subcommand.
 function __fish_codex_global_optspecs
-	string join \n c/config= enable= disable= remote= remote-auth-token-env= strict-config i/image= m/model= oss local-provider= p/profile= s/sandbox= dangerously-bypass-hook-trust C/cd= worktree add-dir= dangerously-bypass-approvals-and-sandbox approve-for-me a/ask-for-approval= search no-alt-screen no-daemon h/help V/version
+	string join \n c/config= enable= disable= remote= remote-auth-token-env= strict-config cloud env= i/image= m/model= oss local-provider= p/profile= s/sandbox= dangerously-bypass-hook-trust C/cd= worktree add-dir= dangerously-bypass-approvals-and-sandbox approve-for-me a/ask-for-approval= search no-alt-screen no-daemon h/help V/version
 end
 
 function __fish_codex_needs_command
@@ -29,6 +29,7 @@ complete -c codex -n "__fish_codex_needs_command" -l enable -d 'Enable a feature
 complete -c codex -n "__fish_codex_needs_command" -l disable -d 'Disable a feature (repeatable). Equivalent to `-c features.<name>=false`' -r
 complete -c codex -n "__fish_codex_needs_command" -l remote -d 'Connect the TUI to a remote app server endpoint' -r
 complete -c codex -n "__fish_codex_needs_command" -l remote-auth-token-env -d 'Name of the environment variable containing the bearer token to send to a remote app server websocket' -r
+complete -c codex -n "__fish_codex_needs_command" -l env -d 'Use this saved Cloud environment when starting a thread with --cloud' -r
 complete -c codex -n "__fish_codex_needs_command" -s i -l image -d 'Optional image(s) to attach to the initial prompt' -r -F
 complete -c codex -n "__fish_codex_needs_command" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_needs_command" -l local-provider -d 'Specify which local provider to use (lmstudio or ollama). If not specified with --oss, will use config default or show selection' -r
@@ -41,6 +42,7 @@ complete -c codex -n "__fish_codex_needs_command" -l add-dir -d 'Additional dire
 complete -c codex -n "__fish_codex_needs_command" -s a -l ask-for-approval -d 'Configure when the model requires human approval before executing a command' -r -f -a "on-request\t'The model decides when to ask the user for approval'
 never\t'Never ask for user approval Execution failures are immediately returned to the model'"
 complete -c codex -n "__fish_codex_needs_command" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
+complete -c codex -n "__fish_codex_needs_command" -l cloud -d 'Open the session on Codex Cloud'
 complete -c codex -n "__fish_codex_needs_command" -l oss -d 'Use open-source provider'
 complete -c codex -n "__fish_codex_needs_command" -l dangerously-bypass-hook-trust -d 'Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources'
 complete -c codex -n "__fish_codex_needs_command" -l worktree -d 'Run the session in a new managed Git worktree'
@@ -84,12 +86,14 @@ complete -c codex -n "__fish_codex_needs_command" -a "responses-api-proxy" -d 'I
 complete -c codex -n "__fish_codex_needs_command" -a "exec-server" -d '[EXPERIMENTAL] Run the standalone exec-server service'
 complete -c codex -n "__fish_codex_needs_command" -a "features" -d 'Inspect feature flags'
 complete -c codex -n "__fish_codex_needs_command" -a "help" -d 'Print this message or the help of the given subcommand(s)'
+complete -c codex -n "__fish_codex_using_subcommand agents" -l env -d 'Use this saved Cloud environment when starting a thread with --cloud' -r
 complete -c codex -n "__fish_codex_using_subcommand agents" -l remote -d 'Connect the TUI to a remote app server endpoint' -r
 complete -c codex -n "__fish_codex_using_subcommand agents" -l remote-auth-token-env -d 'Name of the environment variable containing the bearer token to send to a remote app server websocket' -r
 complete -c codex -n "__fish_codex_using_subcommand agents" -s C -l cd -d 'Use this directory for new tasks on a remote server' -r -F
 complete -c codex -n "__fish_codex_using_subcommand agents" -s c -l config -d 'Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`. Use a dotted path (`foo.bar.baz`) to override nested values. The `value` portion is parsed as TOML. If it fails to parse as TOML, the raw string is used as a literal' -r
 complete -c codex -n "__fish_codex_using_subcommand agents" -l enable -d 'Enable a feature (repeatable). Equivalent to `-c features.<name>=true`' -r
 complete -c codex -n "__fish_codex_using_subcommand agents" -l disable -d 'Disable a feature (repeatable). Equivalent to `-c features.<name>=false`' -r
+complete -c codex -n "__fish_codex_using_subcommand agents" -l cloud -d 'Open the session on Codex Cloud'
 complete -c codex -n "__fish_codex_using_subcommand agents" -l no-daemon -d 'Run the agents overview with an embedded app server'
 complete -c codex -n "__fish_codex_using_subcommand agents" -l no-alt-screen -d 'Disable alternate screen mode'
 complete -c codex -n "__fish_codex_using_subcommand agents" -s h -l help -d 'Print help (see more with \'--help\')'
@@ -102,7 +106,7 @@ complete -c codex -n "__fish_codex_using_subcommand tcp-tunnel" -s c -l config -
 complete -c codex -n "__fish_codex_using_subcommand tcp-tunnel" -l enable -d 'Enable a feature (repeatable). Equivalent to `-c features.<name>=true`' -r
 complete -c codex -n "__fish_codex_using_subcommand tcp-tunnel" -l disable -d 'Disable a feature (repeatable). Equivalent to `-c features.<name>=false`' -r
 complete -c codex -n "__fish_codex_using_subcommand tcp-tunnel" -s h -l help -d 'Print help (see more with \'--help\')'
-complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l remote -d 'Connect to an existing app server' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -s i -l image -d 'Optional image(s) to attach to the initial prompt' -r -F
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l local-provider -d 'Specify which local provider to use (lmstudio or ollama). If not specified with --oss, will use config default or show selection' -r
@@ -144,7 +148,7 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_su
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -a "review" -d 'Run a code review against the current repository'
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -a "help" -d 'Print this message or the help of the given subcommand(s)'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -s i -l image -d 'Optional image(s) to attach to the prompt sent after resuming' -r -F
-complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l remote -d 'Connect to an existing app server' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l thread-source -d 'Source classification for newly created or forked threads' -r
@@ -170,7 +174,7 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcom
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l json -d 'Print events to stdout as JSONL'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -s i -l image -d 'Optional image(s) to attach to the prompt sent after forking' -r -F
-complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l remote -d 'Connect to an existing app server' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l thread-source -d 'Source classification for newly created or forked threads' -r
@@ -196,7 +200,7 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcom
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l base -d 'Review changes against the given base branch' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l commit -d 'Review the changes introduced by a commit' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l title -d 'Optional commit title to display in the review summary' -r
-complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l remote -d 'Connect to an existing app server' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l thread-source -d 'Source classification for newly created or forked threads' -r
@@ -224,7 +228,7 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcom
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from help" -f -a "fork" -d 'Fork a previous session by id into a new session'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from help" -f -a "review" -d 'Run a code review against the current repository'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from help" -f -a "help" -d 'Print this message or the help of the given subcommand(s)'
-complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l remote -d 'Connect to an existing app server' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -s i -l image -d 'Optional image(s) to attach to the initial prompt' -r -F
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l local-provider -d 'Specify which local provider to use (lmstudio or ollama). If not specified with --oss, will use config default or show selection' -r
@@ -266,7 +270,7 @@ complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subco
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -a "review" -d 'Run a code review against the current repository'
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -a "help" -d 'Print this message or the help of the given subcommand(s)'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -s i -l image -d 'Optional image(s) to attach to the prompt sent after resuming' -r -F
-complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l remote -d 'Connect to an existing app server' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l thread-source -d 'Source classification for newly created or forked threads' -r
@@ -292,7 +296,7 @@ complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcomman
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l json -d 'Print events to stdout as JSONL'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -s i -l image -d 'Optional image(s) to attach to the prompt sent after forking' -r -F
-complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l remote -d 'Connect to an existing app server' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l thread-source -d 'Source classification for newly created or forked threads' -r
@@ -318,7 +322,7 @@ complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcomman
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l base -d 'Review changes against the given base branch' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l commit -d 'Review the changes introduced by a commit' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l title -d 'Optional commit title to display in the review summary' -r
-complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l remote -d 'Connect to an existing app server' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l thread-source -d 'Source classification for newly created or forked threads' -r
@@ -500,6 +504,7 @@ complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_s
 complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l enable -d 'Enable a feature (repeatable). Equivalent to `-c features.<name>=true`' -r
 complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l disable -d 'Disable a feature (repeatable). Equivalent to `-c features.<name>=false`' -r
 complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l startup-sign-out -d 'Sign out using the managed auth path before loading fresh startup requirements'
+complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l startup-oauth -d 'Serve startup requirements and configuration-server OAuth requests over standard input and output'
 complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l print-startup-config -d 'Validate configuration and print requirements as JSON without starting the app server'
 complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
 complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l stdio -d 'Use stdio as the transport (equivalent to `--listen stdio://`)'
@@ -691,6 +696,7 @@ complete -c codex -n "__fish_codex_using_subcommand a" -l disable -d 'Disable a 
 complete -c codex -n "__fish_codex_using_subcommand a" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c codex -n "__fish_codex_using_subcommand resume" -l remote -d 'Connect the TUI to a remote app server endpoint' -r
 complete -c codex -n "__fish_codex_using_subcommand resume" -l remote-auth-token-env -d 'Name of the environment variable containing the bearer token to send to a remote app server websocket' -r
+complete -c codex -n "__fish_codex_using_subcommand resume" -l env -d 'Use this saved Cloud environment when starting a thread with --cloud' -r
 complete -c codex -n "__fish_codex_using_subcommand resume" -s i -l image -d 'Optional image(s) to attach to the initial prompt' -r -F
 complete -c codex -n "__fish_codex_using_subcommand resume" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand resume" -l local-provider -d 'Specify which local provider to use (lmstudio or ollama). If not specified with --oss, will use config default or show selection' -r
@@ -709,6 +715,7 @@ complete -c codex -n "__fish_codex_using_subcommand resume" -l last -d 'Continue
 complete -c codex -n "__fish_codex_using_subcommand resume" -l all -d 'Show all sessions (disables cwd filtering and shows CWD column)'
 complete -c codex -n "__fish_codex_using_subcommand resume" -l include-non-interactive -d 'Include non-interactive sessions in the resume picker and --last selection'
 complete -c codex -n "__fish_codex_using_subcommand resume" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
+complete -c codex -n "__fish_codex_using_subcommand resume" -l cloud -d 'Open the session on Codex Cloud'
 complete -c codex -n "__fish_codex_using_subcommand resume" -l oss -d 'Use open-source provider'
 complete -c codex -n "__fish_codex_using_subcommand resume" -l dangerously-bypass-hook-trust -d 'Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources'
 complete -c codex -n "__fish_codex_using_subcommand resume" -l worktree -d 'Run the session in a new managed Git worktree'
@@ -823,6 +830,7 @@ complete -c codex -n "__fish_codex_using_subcommand unarchive" -l strict-config 
 complete -c codex -n "__fish_codex_using_subcommand unarchive" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c codex -n "__fish_codex_using_subcommand fork" -l remote -d 'Connect the TUI to a remote app server endpoint' -r
 complete -c codex -n "__fish_codex_using_subcommand fork" -l remote-auth-token-env -d 'Name of the environment variable containing the bearer token to send to a remote app server websocket' -r
+complete -c codex -n "__fish_codex_using_subcommand fork" -l env -d 'Use this saved Cloud environment when starting a thread with --cloud' -r
 complete -c codex -n "__fish_codex_using_subcommand fork" -s i -l image -d 'Optional image(s) to attach to the initial prompt' -r -F
 complete -c codex -n "__fish_codex_using_subcommand fork" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand fork" -l local-provider -d 'Specify which local provider to use (lmstudio or ollama). If not specified with --oss, will use config default or show selection' -r
@@ -840,6 +848,7 @@ complete -c codex -n "__fish_codex_using_subcommand fork" -l disable -d 'Disable
 complete -c codex -n "__fish_codex_using_subcommand fork" -l last -d 'Fork the most recent session without showing the picker'
 complete -c codex -n "__fish_codex_using_subcommand fork" -l all -d 'Show all sessions (disables cwd filtering and shows CWD column)'
 complete -c codex -n "__fish_codex_using_subcommand fork" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
+complete -c codex -n "__fish_codex_using_subcommand fork" -l cloud -d 'Open the session on Codex Cloud'
 complete -c codex -n "__fish_codex_using_subcommand fork" -l oss -d 'Use open-source provider'
 complete -c codex -n "__fish_codex_using_subcommand fork" -l dangerously-bypass-hook-trust -d 'Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources'
 complete -c codex -n "__fish_codex_using_subcommand fork" -l worktree -d 'Run the session in a new managed Git worktree'
