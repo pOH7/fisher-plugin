@@ -121,7 +121,7 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_su
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l cyber-access-program -d 'Request an experimental Cyber access program for this turn (OpenAI provider only). Omit to use server defaults. Not supported with review; fork requires a prompt' -r -f -a "standard\t''
 daybreak_blue\t''
 daybreak_red\t''"
-complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape' -r -F
+complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape. Not supported with review' -r -F
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l color -d 'Specifies color settings for use in the output' -r -f -a "always\t''
 never\t''
 auto\t''"
@@ -157,7 +157,7 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcom
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l cyber-access-program -d 'Request an experimental Cyber access program for this turn (OpenAI provider only). Omit to use server defaults. Not supported with review; fork requires a prompt' -r -f -a "standard\t''
 daybreak_blue\t''
 daybreak_red\t''"
-complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape' -r -F
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape. Not supported with review' -r -F
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -s o -l output-last-message -d 'Specifies file where the last message from the agent should be written' -r -F
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l env -d 'Use this saved Cloud environment when starting a thread with --cloud' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -s c -l config -d 'Deprecated. Override a legacy configuration key' -r
@@ -185,7 +185,7 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcom
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l cyber-access-program -d 'Request an experimental Cyber access program for this turn (OpenAI provider only). Omit to use server defaults. Not supported with review; fork requires a prompt' -r -f -a "standard\t''
 daybreak_blue\t''
 daybreak_red\t''"
-complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape' -r -F
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape. Not supported with review' -r -F
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -s o -l output-last-message -d 'Specifies file where the last message from the agent should be written' -r -F
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l env -d 'Use this saved Cloud environment when starting a thread with --cloud' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -s c -l config -d 'Deprecated. Override a legacy configuration key' -r
@@ -213,7 +213,7 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcom
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l cyber-access-program -d 'Request an experimental Cyber access program for this turn (OpenAI provider only). Omit to use server defaults. Not supported with review; fork requires a prompt' -r -f -a "standard\t''
 daybreak_blue\t''
 daybreak_red\t''"
-complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape' -r -F
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape. Not supported with review' -r -F
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -s o -l output-last-message -d 'Specifies file where the last message from the agent should be written' -r -F
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l env -d 'Use this saved Cloud environment when starting a thread with --cloud' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -s c -l config -d 'Deprecated. Override a legacy configuration key' -r
@@ -251,7 +251,7 @@ complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subco
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l cyber-access-program -d 'Request an experimental Cyber access program for this turn (OpenAI provider only). Omit to use server defaults. Not supported with review; fork requires a prompt' -r -f -a "standard\t''
 daybreak_blue\t''
 daybreak_red\t''"
-complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape' -r -F
+complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape. Not supported with review' -r -F
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l color -d 'Specifies color settings for use in the output' -r -f -a "always\t''
 never\t''
 auto\t''"
@@ -287,7 +287,7 @@ complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcomman
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l cyber-access-program -d 'Request an experimental Cyber access program for this turn (OpenAI provider only). Omit to use server defaults. Not supported with review; fork requires a prompt' -r -f -a "standard\t''
 daybreak_blue\t''
 daybreak_red\t''"
-complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape' -r -F
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape. Not supported with review' -r -F
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -s o -l output-last-message -d 'Specifies file where the last message from the agent should be written' -r -F
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l env -d 'Use this saved Cloud environment when starting a thread with --cloud' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -s c -l config -d 'Deprecated. Override a legacy configuration key' -r
@@ -315,7 +315,7 @@ complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcomman
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l cyber-access-program -d 'Request an experimental Cyber access program for this turn (OpenAI provider only). Omit to use server defaults. Not supported with review; fork requires a prompt' -r -f -a "standard\t''
 daybreak_blue\t''
 daybreak_red\t''"
-complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape' -r -F
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape. Not supported with review' -r -F
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -s o -l output-last-message -d 'Specifies file where the last message from the agent should be written' -r -F
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l env -d 'Use this saved Cloud environment when starting a thread with --cloud' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -s c -l config -d 'Deprecated. Override a legacy configuration key' -r
@@ -343,7 +343,7 @@ complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcomman
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l cyber-access-program -d 'Request an experimental Cyber access program for this turn (OpenAI provider only). Omit to use server defaults. Not supported with review; fork requires a prompt' -r -f -a "standard\t''
 daybreak_blue\t''
 daybreak_red\t''"
-complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape' -r -F
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l output-schema -d 'Path to a JSON Schema file describing the model\'s final response shape. Not supported with review' -r -F
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -s o -l output-last-message -d 'Specifies file where the last message from the agent should be written' -r -F
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l env -d 'Use this saved Cloud environment when starting a thread with --cloud' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -s c -l config -d 'Deprecated. Override a legacy configuration key' -r
