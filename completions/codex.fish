@@ -883,7 +883,7 @@ complete -c codex -n "__fish_codex_using_subcommand responses-api-proxy" -l gith
 complete -c codex -n "__fish_codex_using_subcommand responses-api-proxy" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c codex -n "__fish_codex_using_subcommand exec-server; and not __fish_seen_subcommand_from forward help" -l linux-sandbox-pid-namespace -d 'Linux PID namespace: isolate (default) or inherit. Inherit allows signals to other same-UID processes; enable only when provisioning a dedicated environment' -r
 complete -c codex -n "__fish_codex_using_subcommand exec-server; and not __fish_seen_subcommand_from forward help" -l tcp-upstream-proxy -d 'Require this HTTP CONNECT proxy for raw TCP from the managed SOCKS listener' -r
-complete -c codex -n "__fish_codex_using_subcommand exec-server; and not __fish_seen_subcommand_from forward help" -l concurrent-requests -d 'Maximum number of requests to process concurrently on each connection' -r
+complete -c codex -n "__fish_codex_using_subcommand exec-server; and not __fish_seen_subcommand_from forward help" -l concurrent-requests -d 'Concurrent requests per connection. Use 1 for sequential processing' -r
 complete -c codex -n "__fish_codex_using_subcommand exec-server; and not __fish_seen_subcommand_from forward help" -l listen -d 'Transport endpoint URL. Supported values: `ws://IP:PORT` (default), `stdio`, `stdio://`, `stdio-mux`' -r
 complete -c codex -n "__fish_codex_using_subcommand exec-server; and not __fish_seen_subcommand_from forward help" -l ws-auth -d 'Authentication mode for incoming WebSocket connections' -r -f -a "capability-token\t''
 signed-bearer-token\t''"
