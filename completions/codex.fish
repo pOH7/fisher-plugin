@@ -130,6 +130,8 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_su
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -s c -l config -d 'Deprecated. Override a legacy configuration key' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l enable -d 'Enable a feature (repeatable)' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l disable -d 'Disable a feature (repeatable)' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l subagents -d 'Enable subagent tools by default for a new local thread'
+complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l no-subagents -d 'Disable subagent tools by default for a new local thread'
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l oss -d 'Use open-source provider'
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l approve-for-me -d 'Route approval requests through automatic review using the workspace-write sandbox'
@@ -260,6 +262,8 @@ complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subco
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -s c -l config -d 'Deprecated. Override a legacy configuration key' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l enable -d 'Enable a feature (repeatable)' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l disable -d 'Disable a feature (repeatable)' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l subagents -d 'Enable subagent tools by default for a new local thread'
+complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l no-subagents -d 'Disable subagent tools by default for a new local thread'
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l oss -d 'Use open-source provider'
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l approve-for-me -d 'Route approval requests through automatic review using the workspace-write sandbox'
@@ -502,6 +506,7 @@ complete -c codex -n "__fish_codex_using_subcommand plugin; and __fish_seen_subc
 complete -c codex -n "__fish_codex_using_subcommand plugin; and __fish_seen_subcommand_from help" -f -a "marketplace" -d 'Add, list, upgrade, or remove configured plugin marketplaces'
 complete -c codex -n "__fish_codex_using_subcommand plugin; and __fish_seen_subcommand_from help" -f -a "remove" -d 'Uninstall a plugin and remove its local cache'
 complete -c codex -n "__fish_codex_using_subcommand plugin; and __fish_seen_subcommand_from help" -f -a "help" -d 'Print this message or the help of the given subcommand(s)'
+complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l log-dir -d 'Directory for this server\'s SQLite logs' -r -f -a "(__fish_complete_directories)"
 complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l startup-client-info -d 'ClientInfo JSON used for configuration/auth request identity' -r
 complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l cloud-skills-snapshot -d 'Load frozen cloud skills from a JSON snapshot instead of a live skill service' -r -F
 complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l code-mode-host -d 'Connect to a remote code-mode host instead of starting a local host' -r
