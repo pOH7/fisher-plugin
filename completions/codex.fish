@@ -106,7 +106,23 @@ complete -c codex -n "__fish_codex_using_subcommand tcp-tunnel" -s c -l config -
 complete -c codex -n "__fish_codex_using_subcommand tcp-tunnel" -l enable -d 'Enable a feature (repeatable)' -r
 complete -c codex -n "__fish_codex_using_subcommand tcp-tunnel" -l disable -d 'Disable a feature (repeatable)' -r
 complete -c codex -n "__fish_codex_using_subcommand tcp-tunnel" -s h -l help -d 'Print help (see more with \'--help\')'
-complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l web-search -d 'Select the built-in web search mode for local exec. Full access can promote cached to live' -r -f -a "disabled\t''
+cached\t''
+indexed\t''
+live\t''"
+complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l approvals-reviewer -d 'Choose the reviewer for on-request or granular approvals in local exec. Resume saves it' -r -f -a "user\t''
+auto-review\t''
+auto_review\t''"
+complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l service-tier -d 'Request a service tier for a new local prompt, fork, or review (e.g. fast or flex)' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l reasoning-summary -d 'Set the reasoning summary in local exec and review. On resume, replaces the saved summary' -r -f -a "auto\t''
+concise\t''
+detailed\t''
+none\t''"
+complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l verbosity -d 'Set response detail for supported models in local exec and review' -r -f -a "low\t''
+medium\t''
+high\t''"
+complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l effort -d 'Reasoning effort for the conversation (for example, high). Cloud saves it on the thread' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l remote -d 'Connect to an existing app server. New turns inherit the thread\'s model and effort. Use --model and --effort to update those defaults. A prompt joining an active goal turn uses that turn\'s settings' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -s i -l image -d 'Optional image(s) to attach to the initial prompt' -r -F
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l local-provider -d 'Specify which local provider to use (lmstudio or ollama). If not specified with --oss, will use config default or show selection' -r
@@ -130,6 +146,8 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_su
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -s c -l config -d 'Deprecated. Override a legacy configuration key' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l enable -d 'Enable a feature (repeatable)' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l disable -d 'Disable a feature (repeatable)' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l read-memories -d 'Read saved memories for a new local prompt or review when memories are enabled'
+complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l no-read-memories -d 'Skip reading saved memories for a new local prompt or review'
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l subagents -d 'Enable subagent tools by default for a new local thread'
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l no-subagents -d 'Disable subagent tools by default for a new local thread'
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
@@ -151,8 +169,23 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_su
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -a "fork" -d 'Fork a previous session by id into a new session'
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -a "review" -d 'Run a code review against the current repository'
 complete -c codex -n "__fish_codex_using_subcommand exec; and not __fish_seen_subcommand_from resume fork review help" -a "help" -d 'Print this message or the help of the given subcommand(s)'
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l web-search -d 'Select the built-in web search mode for local exec. Full access can promote cached to live' -r -f -a "disabled\t''
+cached\t''
+indexed\t''
+live\t''"
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l approvals-reviewer -d 'Choose the reviewer for on-request or granular approvals in local exec. Resume saves it' -r -f -a "user\t''
+auto-review\t''
+auto_review\t''"
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -s i -l image -d 'Optional image(s) to attach to the prompt sent after resuming' -r -F
-complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l reasoning-summary -d 'Set the reasoning summary in local exec and review. On resume, replaces the saved summary' -r -f -a "auto\t''
+concise\t''
+detailed\t''
+none\t''"
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l verbosity -d 'Set response detail for supported models in local exec and review' -r -f -a "low\t''
+medium\t''
+high\t''"
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l effort -d 'Reasoning effort for the conversation (for example, high). Cloud saves it on the thread' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l remote -d 'Connect to an existing app server. New turns inherit the thread\'s model and effort. Use --model and --effort to update those defaults. A prompt joining an active goal turn uses that turn\'s settings' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l thread-source -d 'Source classification for newly created or forked threads' -r
@@ -170,7 +203,6 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcom
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l dangerously-bypass-approvals-and-sandbox -d 'Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l dangerously-bypass-hook-trust -d 'Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources'
-complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l skip-git-repo-check -d 'Allow running Codex outside a Git repository'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l trust -d 'Save trust for this project and future chats, including MCP commands outside the sandbox. Persists even with --ephemeral. Does not override an explicitly untrusted project'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l ephemeral -d 'Run without persisting session files to disk'
@@ -178,9 +210,26 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcom
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l ignore-rules -d 'Do not load user or project execpolicy `.rules` files'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l json -d 'Print events to stdout as JSONL'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l cloud -d 'Open the session on Codex Cloud'
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from resume" -s h -l help -d 'Print help (see more with \'--help\')'
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l web-search -d 'Select the built-in web search mode for local exec. Full access can promote cached to live' -r -f -a "disabled\t''
+cached\t''
+indexed\t''
+live\t''"
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l approvals-reviewer -d 'Choose the reviewer for on-request or granular approvals in local exec. Resume saves it' -r -f -a "user\t''
+auto-review\t''
+auto_review\t''"
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l service-tier -d 'Request a service tier for a new local prompt, fork, or review (e.g. fast or flex)' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -s i -l image -d 'Optional image(s) to attach to the prompt sent after forking' -r -F
-complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l reasoning-summary -d 'Set the reasoning summary in local exec and review. On resume, replaces the saved summary' -r -f -a "auto\t''
+concise\t''
+detailed\t''
+none\t''"
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l verbosity -d 'Set response detail for supported models in local exec and review' -r -f -a "low\t''
+medium\t''
+high\t''"
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l effort -d 'Reasoning effort for the conversation (for example, high). Cloud saves it on the thread' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l remote -d 'Connect to an existing app server. New turns inherit the thread\'s model and effort. Use --model and --effort to update those defaults. A prompt joining an active goal turn uses that turn\'s settings' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l thread-source -d 'Source classification for newly created or forked threads' -r
@@ -205,10 +254,19 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcom
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l json -d 'Print events to stdout as JSONL'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -l cloud -d 'Open the session on Codex Cloud'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from fork" -s h -l help -d 'Print help (see more with \'--help\')'
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l service-tier -d 'Request a service tier for a new local prompt, fork, or review (e.g. fast or flex)' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l base -d 'Review changes against the given base branch' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l commit -d 'Review the changes introduced by a commit' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l title -d 'Optional commit title to display in the review summary' -r
-complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l reasoning-summary -d 'Set the reasoning summary in local exec and review. On resume, replaces the saved summary' -r -f -a "auto\t''
+concise\t''
+detailed\t''
+none\t''"
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l verbosity -d 'Set response detail for supported models in local exec and review' -r -f -a "low\t''
+medium\t''
+high\t''"
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l effort -d 'Reasoning effort for the conversation (for example, high). Cloud saves it on the thread' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l remote -d 'Connect to an existing app server. New turns inherit the thread\'s model and effort. Use --model and --effort to update those defaults. A prompt joining an active goal turn uses that turn\'s settings' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l thread-source -d 'Source classification for newly created or forked threads' -r
@@ -221,11 +279,12 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcom
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -s c -l config -d 'Deprecated. Override a legacy configuration key' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l enable -d 'Enable a feature (repeatable)' -r
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l disable -d 'Disable a feature (repeatable)' -r
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l read-memories -d 'Read saved memories for a new local prompt or review when memories are enabled'
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l no-read-memories -d 'Skip reading saved memories for a new local prompt or review'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l uncommitted -d 'Review staged, unstaged, and untracked changes'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l dangerously-bypass-approvals-and-sandbox -d 'Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l dangerously-bypass-hook-trust -d 'Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources'
-complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l skip-git-repo-check -d 'Allow running Codex outside a Git repository'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l trust -d 'Save trust for this project and future chats, including MCP commands outside the sandbox. Persists even with --ephemeral. Does not override an explicitly untrusted project'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l ephemeral -d 'Run without persisting session files to disk'
@@ -233,12 +292,29 @@ complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcom
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l ignore-rules -d 'Do not load user or project execpolicy `.rules` files'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l json -d 'Print events to stdout as JSONL'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l cloud -d 'Open the session on Codex Cloud'
+complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from review" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from help" -f -a "resume" -d 'Resume a previous session by id or pick the most recent with --last'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from help" -f -a "fork" -d 'Fork a previous session by id into a new session'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from help" -f -a "review" -d 'Run a code review against the current repository'
 complete -c codex -n "__fish_codex_using_subcommand exec; and __fish_seen_subcommand_from help" -f -a "help" -d 'Print this message or the help of the given subcommand(s)'
-complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l web-search -d 'Select the built-in web search mode for local exec. Full access can promote cached to live' -r -f -a "disabled\t''
+cached\t''
+indexed\t''
+live\t''"
+complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l approvals-reviewer -d 'Choose the reviewer for on-request or granular approvals in local exec. Resume saves it' -r -f -a "user\t''
+auto-review\t''
+auto_review\t''"
+complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l service-tier -d 'Request a service tier for a new local prompt, fork, or review (e.g. fast or flex)' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l reasoning-summary -d 'Set the reasoning summary in local exec and review. On resume, replaces the saved summary' -r -f -a "auto\t''
+concise\t''
+detailed\t''
+none\t''"
+complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l verbosity -d 'Set response detail for supported models in local exec and review' -r -f -a "low\t''
+medium\t''
+high\t''"
+complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l effort -d 'Reasoning effort for the conversation (for example, high). Cloud saves it on the thread' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l remote -d 'Connect to an existing app server. New turns inherit the thread\'s model and effort. Use --model and --effort to update those defaults. A prompt joining an active goal turn uses that turn\'s settings' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -s i -l image -d 'Optional image(s) to attach to the initial prompt' -r -F
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l local-provider -d 'Specify which local provider to use (lmstudio or ollama). If not specified with --oss, will use config default or show selection' -r
@@ -262,6 +338,8 @@ complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subco
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -s c -l config -d 'Deprecated. Override a legacy configuration key' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l enable -d 'Enable a feature (repeatable)' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l disable -d 'Disable a feature (repeatable)' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l read-memories -d 'Read saved memories for a new local prompt or review when memories are enabled'
+complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l no-read-memories -d 'Skip reading saved memories for a new local prompt or review'
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l subagents -d 'Enable subagent tools by default for a new local thread'
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l no-subagents -d 'Disable subagent tools by default for a new local thread'
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
@@ -283,8 +361,23 @@ complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subco
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -a "fork" -d 'Fork a previous session by id into a new session'
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -a "review" -d 'Run a code review against the current repository'
 complete -c codex -n "__fish_codex_using_subcommand e; and not __fish_seen_subcommand_from resume fork review help" -a "help" -d 'Print this message or the help of the given subcommand(s)'
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l web-search -d 'Select the built-in web search mode for local exec. Full access can promote cached to live' -r -f -a "disabled\t''
+cached\t''
+indexed\t''
+live\t''"
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l approvals-reviewer -d 'Choose the reviewer for on-request or granular approvals in local exec. Resume saves it' -r -f -a "user\t''
+auto-review\t''
+auto_review\t''"
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -s i -l image -d 'Optional image(s) to attach to the prompt sent after resuming' -r -F
-complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l reasoning-summary -d 'Set the reasoning summary in local exec and review. On resume, replaces the saved summary' -r -f -a "auto\t''
+concise\t''
+detailed\t''
+none\t''"
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l verbosity -d 'Set response detail for supported models in local exec and review' -r -f -a "low\t''
+medium\t''
+high\t''"
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l effort -d 'Reasoning effort for the conversation (for example, high). Cloud saves it on the thread' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l remote -d 'Connect to an existing app server. New turns inherit the thread\'s model and effort. Use --model and --effort to update those defaults. A prompt joining an active goal turn uses that turn\'s settings' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l thread-source -d 'Source classification for newly created or forked threads' -r
@@ -302,7 +395,6 @@ complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcomman
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l dangerously-bypass-approvals-and-sandbox -d 'Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l dangerously-bypass-hook-trust -d 'Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources'
-complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l skip-git-repo-check -d 'Allow running Codex outside a Git repository'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l trust -d 'Save trust for this project and future chats, including MCP commands outside the sandbox. Persists even with --ephemeral. Does not override an explicitly untrusted project'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l ephemeral -d 'Run without persisting session files to disk'
@@ -310,9 +402,26 @@ complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcomman
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l ignore-rules -d 'Do not load user or project execpolicy `.rules` files'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l json -d 'Print events to stdout as JSONL'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l cloud -d 'Open the session on Codex Cloud'
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from resume" -s h -l help -d 'Print help (see more with \'--help\')'
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l web-search -d 'Select the built-in web search mode for local exec. Full access can promote cached to live' -r -f -a "disabled\t''
+cached\t''
+indexed\t''
+live\t''"
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l approvals-reviewer -d 'Choose the reviewer for on-request or granular approvals in local exec. Resume saves it' -r -f -a "user\t''
+auto-review\t''
+auto_review\t''"
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l service-tier -d 'Request a service tier for a new local prompt, fork, or review (e.g. fast or flex)' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -s i -l image -d 'Optional image(s) to attach to the prompt sent after forking' -r -F
-complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l reasoning-summary -d 'Set the reasoning summary in local exec and review. On resume, replaces the saved summary' -r -f -a "auto\t''
+concise\t''
+detailed\t''
+none\t''"
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l verbosity -d 'Set response detail for supported models in local exec and review' -r -f -a "low\t''
+medium\t''
+high\t''"
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l effort -d 'Reasoning effort for the conversation (for example, high). Cloud saves it on the thread' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l remote -d 'Connect to an existing app server. New turns inherit the thread\'s model and effort. Use --model and --effort to update those defaults. A prompt joining an active goal turn uses that turn\'s settings' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l thread-source -d 'Source classification for newly created or forked threads' -r
@@ -337,10 +446,19 @@ complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcomman
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l json -d 'Print events to stdout as JSONL'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -l cloud -d 'Open the session on Codex Cloud'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from fork" -s h -l help -d 'Print help (see more with \'--help\')'
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l service-tier -d 'Request a service tier for a new local prompt, fork, or review (e.g. fast or flex)' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l base -d 'Review changes against the given base branch' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l commit -d 'Review the changes introduced by a commit' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l title -d 'Optional commit title to display in the review summary' -r
-complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l remote -d 'Connect to an existing app server. Explicit --model and -c model_reasoning_effort overrides update the remote thread for this turn and subsequent turns; omitted settings are inherited from the server' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l reasoning-summary -d 'Set the reasoning summary in local exec and review. On resume, replaces the saved summary' -r -f -a "auto\t''
+concise\t''
+detailed\t''
+none\t''"
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l verbosity -d 'Set response detail for supported models in local exec and review' -r -f -a "low\t''
+medium\t''
+high\t''"
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l effort -d 'Reasoning effort for the conversation (for example, high). Cloud saves it on the thread' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l remote -d 'Connect to an existing app server. New turns inherit the thread\'s model and effort. Use --model and --effort to update those defaults. A prompt joining an active goal turn uses that turn\'s settings' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l remote-auth-token-env -d 'Environment variable containing the remote WebSocket bearer token' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -s m -l model -d 'Model the agent should use' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l thread-source -d 'Source classification for newly created or forked threads' -r
@@ -353,11 +471,12 @@ complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcomman
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -s c -l config -d 'Deprecated. Override a legacy configuration key' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l enable -d 'Enable a feature (repeatable)' -r
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l disable -d 'Disable a feature (repeatable)' -r
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l read-memories -d 'Read saved memories for a new local prompt or review when memories are enabled'
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l no-read-memories -d 'Skip reading saved memories for a new local prompt or review'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l uncommitted -d 'Review staged, unstaged, and untracked changes'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l dangerously-bypass-approvals-and-sandbox -d 'Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l dangerously-bypass-hook-trust -d 'Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources'
-complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l skip-git-repo-check -d 'Allow running Codex outside a Git repository'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l trust -d 'Save trust for this project and future chats, including MCP commands outside the sandbox. Persists even with --ephemeral. Does not override an explicitly untrusted project'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l ephemeral -d 'Run without persisting session files to disk'
@@ -365,11 +484,21 @@ complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcomman
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l ignore-rules -d 'Do not load user or project execpolicy `.rules` files'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l json -d 'Print events to stdout as JSONL'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l cloud -d 'Open the session on Codex Cloud'
+complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from review" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from help" -f -a "resume" -d 'Resume a previous session by id or pick the most recent with --last'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from help" -f -a "fork" -d 'Fork a previous session by id into a new session'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from help" -f -a "review" -d 'Run a code review against the current repository'
 complete -c codex -n "__fish_codex_using_subcommand e; and __fish_seen_subcommand_from help" -f -a "help" -d 'Print this message or the help of the given subcommand(s)'
+complete -c codex -n "__fish_codex_using_subcommand review" -l reasoning-summary -d 'Set the reasoning summary in local exec and review. On resume, replaces the saved summary' -r -f -a "auto\t''
+concise\t''
+detailed\t''
+none\t''"
+complete -c codex -n "__fish_codex_using_subcommand review" -l verbosity -d 'Set response detail for supported models in local exec and review' -r -f -a "low\t''
+medium\t''
+high\t''"
+complete -c codex -n "__fish_codex_using_subcommand review" -l effort -d 'Reasoning effort for the conversation (for example, high). Cloud saves it on the thread' -r
+complete -c codex -n "__fish_codex_using_subcommand review" -l service-tier -d 'Request a service tier for a new local prompt, fork, or review (e.g. fast or flex)' -r
 complete -c codex -n "__fish_codex_using_subcommand review" -l base -d 'Review changes against the given base branch' -r
 complete -c codex -n "__fish_codex_using_subcommand review" -l commit -d 'Review the changes introduced by a commit' -r
 complete -c codex -n "__fish_codex_using_subcommand review" -l title -d 'Optional commit title to display in the review summary' -r
@@ -378,6 +507,8 @@ complete -c codex -n "__fish_codex_using_subcommand review" -l enable -d 'Enable
 complete -c codex -n "__fish_codex_using_subcommand review" -l disable -d 'Disable a feature (repeatable)' -r
 complete -c codex -n "__fish_codex_using_subcommand review" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
 complete -c codex -n "__fish_codex_using_subcommand review" -l trust -d 'Save trust for this project and future chats, including MCP commands outside the sandbox. Persists even with --ephemeral. Does not override an explicitly untrusted project'
+complete -c codex -n "__fish_codex_using_subcommand review" -l read-memories -d 'Read saved memories for a new local prompt or review when memories are enabled'
+complete -c codex -n "__fish_codex_using_subcommand review" -l no-read-memories -d 'Skip reading saved memories for a new local prompt or review'
 complete -c codex -n "__fish_codex_using_subcommand review" -l uncommitted -d 'Review staged, unstaged, and untracked changes'
 complete -c codex -n "__fish_codex_using_subcommand review" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c codex -n "__fish_codex_using_subcommand login; and not __fish_seen_subcommand_from status help" -l api-key -d '(deprecated) Previously accepted the API key directly; now exits with guidance to use --with-api-key' -r
@@ -506,6 +637,8 @@ complete -c codex -n "__fish_codex_using_subcommand plugin; and __fish_seen_subc
 complete -c codex -n "__fish_codex_using_subcommand plugin; and __fish_seen_subcommand_from help" -f -a "marketplace" -d 'Add, list, upgrade, or remove configured plugin marketplaces'
 complete -c codex -n "__fish_codex_using_subcommand plugin; and __fish_seen_subcommand_from help" -f -a "remove" -d 'Uninstall a plugin and remove its local cache'
 complete -c codex -n "__fish_codex_using_subcommand plugin; and __fish_seen_subcommand_from help" -f -a "help" -d 'Print this message or the help of the given subcommand(s)'
+complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l forced-login-method -d 'Select a login method, subject to managed login restrictions' -r -f -a "chatgpt\t''
+api\t''"
 complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l log-dir -d 'Directory for this server\'s SQLite logs' -r -f -a "(__fish_complete_directories)"
 complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l startup-client-info -d 'ClientInfo JSON used for configuration/auth request identity' -r
 complete -c codex -n "__fish_codex_using_subcommand app-server; and not __fish_seen_subcommand_from daemon proxy generate-ts generate-json-schema generate-internal-json-schema help" -l cloud-skills-snapshot -d 'Load frozen cloud skills from a JSON snapshot instead of a live skill service' -r -F
@@ -731,12 +864,12 @@ complete -c codex -n "__fish_codex_using_subcommand resume" -l strict-config -d 
 complete -c codex -n "__fish_codex_using_subcommand resume" -l cloud -d 'Open the session on Codex Cloud'
 complete -c codex -n "__fish_codex_using_subcommand resume" -l oss -d 'Use open-source provider'
 complete -c codex -n "__fish_codex_using_subcommand resume" -l dangerously-bypass-hook-trust -d 'Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources'
-complete -c codex -n "__fish_codex_using_subcommand resume" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand resume" -l dangerously-bypass-approvals-and-sandbox -d 'Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed'
 complete -c codex -n "__fish_codex_using_subcommand resume" -l approve-for-me -d 'Route approval requests through automatic review using the workspace-write sandbox. Applies to the initial conversation only. With `codex agents`, applies throughout the session.'
 complete -c codex -n "__fish_codex_using_subcommand resume" -l search -d 'Enable live web search. When enabled, the native Responses `web_search` tool is available to the model (no per‑call approval)'
 complete -c codex -n "__fish_codex_using_subcommand resume" -l no-alt-screen -d 'Disable alternate screen mode'
 complete -c codex -n "__fish_codex_using_subcommand resume" -l no-daemon -d 'Run without the shared background server, even if it is already running'
+complete -c codex -n "__fish_codex_using_subcommand resume" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand resume" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c codex -n "__fish_codex_using_subcommand resume" -s V -l version -d 'Print version'
 complete -c codex -n "__fish_codex_using_subcommand queue" -l thread -d 'Session UUID or exact session name' -r
@@ -781,8 +914,8 @@ complete -c codex -n "__fish_codex_using_subcommand archive" -l oss -d 'Use open
 complete -c codex -n "__fish_codex_using_subcommand archive" -l approve-for-me -d 'Route approval requests through automatic review using the workspace-write sandbox'
 complete -c codex -n "__fish_codex_using_subcommand archive" -l dangerously-bypass-approvals-and-sandbox -d 'Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed'
 complete -c codex -n "__fish_codex_using_subcommand archive" -l dangerously-bypass-hook-trust -d 'Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources'
-complete -c codex -n "__fish_codex_using_subcommand archive" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand archive" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
+complete -c codex -n "__fish_codex_using_subcommand archive" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand archive" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c codex -n "__fish_codex_using_subcommand delete" -l remote -d 'Connect the TUI to a remote app server endpoint' -r
 complete -c codex -n "__fish_codex_using_subcommand delete" -l remote-auth-token-env -d 'Name of the environment variable containing the bearer token to send to a remote app server websocket' -r
@@ -802,8 +935,8 @@ complete -c codex -n "__fish_codex_using_subcommand delete" -l oss -d 'Use open-
 complete -c codex -n "__fish_codex_using_subcommand delete" -l approve-for-me -d 'Route approval requests through automatic review using the workspace-write sandbox'
 complete -c codex -n "__fish_codex_using_subcommand delete" -l dangerously-bypass-approvals-and-sandbox -d 'Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed'
 complete -c codex -n "__fish_codex_using_subcommand delete" -l dangerously-bypass-hook-trust -d 'Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources'
-complete -c codex -n "__fish_codex_using_subcommand delete" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand delete" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
+complete -c codex -n "__fish_codex_using_subcommand delete" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand delete" -l force -d 'Delete without prompting. SESSION must be a UUID'
 complete -c codex -n "__fish_codex_using_subcommand delete" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c codex -n "__fish_codex_using_subcommand migrate-rollouts" -l thread -d 'Restrict inspection or migration to one or more thread IDs' -r
@@ -838,8 +971,8 @@ complete -c codex -n "__fish_codex_using_subcommand unarchive" -l oss -d 'Use op
 complete -c codex -n "__fish_codex_using_subcommand unarchive" -l approve-for-me -d 'Route approval requests through automatic review using the workspace-write sandbox'
 complete -c codex -n "__fish_codex_using_subcommand unarchive" -l dangerously-bypass-approvals-and-sandbox -d 'Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY DANGEROUS. Intended solely for running in environments that are externally sandboxed'
 complete -c codex -n "__fish_codex_using_subcommand unarchive" -l dangerously-bypass-hook-trust -d 'Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS. Intended only for automation that already vets hook sources'
-complete -c codex -n "__fish_codex_using_subcommand unarchive" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand unarchive" -l strict-config -d 'Error out when config.toml contains fields that are not recognized by this version of Codex'
+complete -c codex -n "__fish_codex_using_subcommand unarchive" -l worktree -d 'Run the session in a new managed Git worktree'
 complete -c codex -n "__fish_codex_using_subcommand unarchive" -s h -l help -d 'Print help (see more with \'--help\')'
 complete -c codex -n "__fish_codex_using_subcommand fork" -l remote -d 'Connect the TUI to a remote app server endpoint' -r
 complete -c codex -n "__fish_codex_using_subcommand fork" -l remote-auth-token-env -d 'Name of the environment variable containing the bearer token to send to a remote app server websocket' -r
