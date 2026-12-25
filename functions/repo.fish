@@ -37,10 +37,8 @@ function repo
 
     if string match -qr '^(https?|git)' $arg1
         __repo_handle_repo_url $arg1 $base_dir
-    else if not test -z $branch
-        __repo_handle_worktree $arg1 $branch $base_dir
     else
-        __repo_navigate_to_repo $arg1 $base_dir
+        __repo_handle_local_repo $arg1 $base_dir $branch
     end
 end
 
@@ -59,12 +57,43 @@ function __repo_handle_repo_url
     __repo_navigate_to $repo_path
 end
 
-function __repo_handle_worktree
+function __repo_handle_local_repo
     set -l repo_input $argv[1]
-    set -l branch $argv[2]
-    set -l base_dir $argv[3]
-    set -l repo_path (__repo_resolve_repo_path $repo_input $base_dir)
+    set -l base_dir $argv[2]
+    set -l branch $argv[3]
+    set -l matches (__repo_resolve_repo_paths $repo_input $base_dir)
     or return 1
+
+    set -l repo_path $matches[1]
+    if set -q matches[2]
+        set -l choices (string replace -- "$base_dir/" '' $matches)
+        set -l fzf_path (command -s fzf)
+        or set fzf_path ~/.fzf/bin/fzf
+
+        # Check stdin outside command substitution so Fish respects redirections.
+        if not status is-interactive; or not isatty stdin; or not test -x "$fzf_path"
+            printf '%s\n' $choices >&2
+            return 1
+        end
+
+        set -l choice (printf '%s\n' $choices | $fzf_path \
+            --height='~50%' --layout=reverse --info=inline --no-multi \
+            --prompt='repo > ' --header='↑↓ select   Enter open   Esc cancel')
+        or return 1
+        contains -- "$choice" $choices; or return 1
+        set repo_path "$base_dir/$choice"
+    end
+
+    if test -n "$branch"
+        __repo_handle_worktree $repo_path $branch
+    else
+        __repo_navigate_to $repo_path
+    end
+end
+
+function __repo_handle_worktree
+    set -l repo_path $argv[1]
+    set -l branch $argv[2]
     
     set -l worktree_path "$repo_path"_(string replace -a '/' '_' $branch)
     
@@ -77,16 +106,7 @@ function __repo_handle_worktree
     __repo_navigate_to $worktree_path
 end
 
-function __repo_navigate_to_repo
-    set -l repo_input $argv[1]
-    set -l base_dir $argv[2]
-    set -l repo_path (__repo_resolve_repo_path $repo_input $base_dir)
-    or return 1
-    
-    __repo_navigate_to $repo_path
-end
-
-function __repo_resolve_repo_path
+function __repo_resolve_repo_paths
     set -l repo_input $argv[1]
     set -l base_dir $argv[2]
 
@@ -101,70 +121,40 @@ function __repo_resolve_repo_path
         return 0
     end
 
-    set -l exact_matches (__repo_find_matching_repos $repo_input $base_dir exact)
-    if test (count $exact_matches) -eq 1
-        echo $exact_matches[1]
-        return 0
-    else if test (count $exact_matches) -gt 1
-        __repo_print_ambiguous_matches $repo_input $base_dir $exact_matches
-        return 1
-    end
+    set -l query (string lower -- "$repo_input")
+    set -l pattern (string escape --style=regex -- "$query")
+    set -l exact
+    set -l partial
+    for repo_path in (__repo_list_repos "$base_dir")
+        set -l relative_path (string replace -- "$base_dir/" '' "$repo_path" | string lower)
+        string match -rq -- "$pattern" "$relative_path"; or continue
 
-    set -l contains_matches (__repo_find_matching_repos $repo_input $base_dir contains)
-    if test (count $contains_matches) -eq 1
-        echo $contains_matches[1]
-        return 0
-    else if test (count $contains_matches) -gt 1
-        __repo_print_ambiguous_matches $repo_input $base_dir $contains_matches
-        return 1
-    end
-
-    echo "Error: Repository '$repo_input' does not exist" >&2
-    return 1
-end
-
-function __repo_find_matching_repos
-    set -l repo_input $argv[1]
-    set -l base_dir $argv[2]
-    set -l match_mode $argv[3]
-    set -l repo_input_lower (string lower -- "$repo_input")
-    set -l repo_input_regex (string escape --style=regex -- "$repo_input_lower")
-
-    find -L $base_dir -maxdepth 6 -name '.git' -type d 2>/dev/null | while read -l git_dir
-        set -l repo_path (dirname "$git_dir")
-        set -l relative_repo_path (string replace "$base_dir/" '' "$repo_path")
-        set -l relative_repo_path_lower (string lower -- "$relative_repo_path")
-        set -l repo_name_lower (string lower -- (basename "$repo_path"))
-        set -l repo_name_tokens (string replace -ra '[-_]+' '\n' -- "$repo_name_lower")
-
-        switch $match_mode
-            case exact
-                if test "$relative_repo_path_lower" = "$repo_input_lower"
-                    echo $repo_path
-                else if test "$repo_name_lower" = "$repo_input_lower"
-                    echo $repo_path
-                else if contains -- "$repo_input_lower" $repo_name_tokens
-                    echo $repo_path
-                end
-            case contains
-                if string match -rq -- ".*$repo_input_regex.*" "$relative_repo_path_lower"
-                    echo $repo_path
-                else if string match -rq -- ".*$repo_input_regex.*" "$repo_name_lower"
-                    echo $repo_path
-                end
+        set -l name (path basename -- "$relative_path")
+        set -l tokens (string replace -ra '[-_]+' '\n' -- "$name")
+        if test "$relative_path" = "$query"; or test "$name" = "$query"; or contains -- "$query" $tokens
+            set -a exact "$repo_path"
+        else
+            set -a partial "$repo_path"
         end
-    end | sort -u
+    end
+
+    if set -q exact[1]
+        printf '%s\n' $exact
+    else if set -q partial[1]
+        printf '%s\n' $partial
+    else
+        echo "Error: Repository '$repo_input' does not exist" >&2
+        return 1
+    end
 end
 
-function __repo_print_ambiguous_matches
-    set -l repo_input $argv[1]
-    set -l base_dir $argv[2]
-
-    echo "Error: Multiple repositories match '$repo_input':" >&2
-
-    for repo_path in $argv[3..-1]
-        echo "  "(string replace "$base_dir/" '' "$repo_path") >&2
-    end
+function __repo_list_repos
+    # Probe .git directly instead of enumerating every entry at depth six.
+    find -L "$argv[1]" -maxdepth 5 -name .git -prune -o -type d -print 2>/dev/null |
+        string replace -r '$' '/.git' |
+        path filter -d |
+        path dirname |
+        sort -u
 end
 
 function __repo_parse_repo_path

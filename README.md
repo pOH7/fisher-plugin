@@ -28,7 +28,7 @@ Detailed command references live outside the main README:
 - `kcd`: Switch the namespace for the current Kubernetes context.
 - `kctx`: Switch Kubernetes contexts and optionally set a namespace at the same time.
 - `git-bump`: Synchronize supported project metadata, create the next semantic version tag, and push it by default.
-- `repo`: Jump to a repo root, resolve a unique local repo query, clone into `~/Developer`, or open a worktree.
+- `repo`: Jump to a repo root, choose from matching local repos, clone into `~/Developer`, or open a worktree.
 
 ## Requirements
 
@@ -38,6 +38,7 @@ Detailed command references live outside the main README:
 - `mosh` for `mofish`
 - `kubectl` plus a valid kubeconfig for `kcd` and `kctx`
 - `git` for `git-bump` and `repo`
+- `fzf` for interactive selection in `repo`
 - `fastfetch` is optional and only needed for the startup greeting feature
 
 ## License
