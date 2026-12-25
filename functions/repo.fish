@@ -130,8 +130,7 @@ function __repo_resolve_repo_paths
         string match -rq -- "$pattern" "$relative_path"; or continue
 
         set -l name (path basename -- "$relative_path")
-        set -l tokens (string replace -ra '[-_]+' '\n' -- "$name")
-        if test "$relative_path" = "$query"; or test "$name" = "$query"; or contains -- "$query" $tokens
+        if test "$relative_path" = "$query"; or test "$name" = "$query"
             set -a exact "$repo_path"
         else
             set -a partial "$repo_path"

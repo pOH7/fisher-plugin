@@ -1,3 +1,6 @@
+# Autoload repo.fish so completions use the same discovery and matching rules.
+functions -q repo; or return
+
 function __repo_complete_repos
     set -l base_dir ~/Developer
     set -l cache_file ~/.cache/fish/repo_paths_v2
@@ -12,16 +15,13 @@ function __repo_complete_repos
         return
     end
     
-    find -L $base_dir -maxdepth 6 -name '.git' -type d 2>/dev/null | while read git_dir
-        set -l repo_path (dirname $git_dir)
-        string replace $base_dir/ '' $repo_path
-    end | sort > $cache_file
+    __repo_list_repos "$base_dir" | string replace -- "$base_dir/" '' > $cache_file
 
     cat $cache_file
 end
 
 function __repo_complete_matching_repos
-    set -l query (string lower -- (commandline -t))
+    set -l query (commandline -t)
 
     if test -z "$query"
         __repo_complete_repos
@@ -30,76 +30,20 @@ function __repo_complete_matching_repos
 
     set -l query_regex (string escape --style=regex -- "$query")
 
-    __repo_complete_repos | while read -l repo_path
-        set -l repo_path_lower (string lower -- "$repo_path")
-        set -l repo_name_lower (string lower -- (basename "$repo_path"))
-        set -l repo_name_tokens (string replace -ra '[-_]+' '\n' -- "$repo_name_lower")
-
-        if string match -rq -- ".*$query_regex.*" "$repo_path_lower"
-            echo $repo_path
-        else if string match -rq -- ".*$query_regex.*" "$repo_name_lower"
-            echo $repo_path
-        else if contains -- "$query" $repo_name_tokens
-            echo $repo_path
-        end
-    end | sort -u
+    __repo_complete_repos | string match -ire -- "$query_regex"
 end
 
 function __repo_complete_resolve_repo_path
-    set -l repo_input $argv[1]
-    set -l base_dir ~/Developer
-
-    if test -d "$repo_input"
-        echo $repo_input
-        return 0
-    end
-
-    set -l rooted_repo_path "$base_dir/$repo_input"
-    if test -d "$rooted_repo_path"
-        echo $rooted_repo_path
-        return 0
-    end
-
-    set -l repo_input_lower (string lower -- "$repo_input")
-    set -l exact_matches (__repo_complete_repos | while read -l relative_repo_path
-        set -l relative_repo_path_lower (string lower -- "$relative_repo_path")
-        set -l repo_name_lower (string lower -- (basename "$relative_repo_path"))
-        set -l repo_name_tokens (string replace -ra '[-_]+' '\n' -- "$repo_name_lower")
-
-        if test "$relative_repo_path_lower" = "$repo_input_lower"
-            echo "$base_dir/$relative_repo_path"
-        else if test "$repo_name_lower" = "$repo_input_lower"
-            echo "$base_dir/$relative_repo_path"
-        else if contains -- "$repo_input_lower" $repo_name_tokens
-            echo "$base_dir/$relative_repo_path"
-        end
-    end)
-
-    if test (count $exact_matches) -eq 1
-        echo $exact_matches[1]
-        return 0
-    end
-
-    set -l repo_input_regex (string escape --style=regex -- "$repo_input_lower")
-    set -l contains_matches (__repo_complete_repos | while read -l relative_repo_path
-        set -l relative_repo_path_lower (string lower -- "$relative_repo_path")
-        set -l repo_name_lower (string lower -- (basename "$relative_repo_path"))
-
-        if string match -rq -- ".*$repo_input_regex.*" "$relative_repo_path_lower"
-            echo "$base_dir/$relative_repo_path"
-        else if string match -rq -- ".*$repo_input_regex.*" "$repo_name_lower"
-            echo "$base_dir/$relative_repo_path"
-        end
-    end | sort -u)
-
-    if test (count $contains_matches) -eq 1
-        echo $contains_matches[1]
+    set -l matches (__repo_resolve_repo_paths "$argv[1]" ~/Developer 2>/dev/null)
+    if test (count $matches) -eq 1
+        echo "$matches[1]"
     end
 end
 
 function __repo_complete_branches
     set -l repo_path (__repo_complete_resolve_repo_path $argv[1])
-    
+    set -q repo_path[1]; or return
+
     if test -d "$repo_path/.git"
         git -C $repo_path branch -a --format='%(refname:short)' 2>/dev/null | string replace 'origin/' ''
     end
