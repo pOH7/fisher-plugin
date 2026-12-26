@@ -39,3 +39,12 @@ if test "$exact" != "$org/signature"; or test "$selected" != "$org/signature"
     echo "Expected the exact repository name, got $exact" >&2
     exit 1
 end
+
+# Ordinary folders in the current directory and search root must not shadow a repository.
+mkdir -p "$tmp/homelab" "$base/homelab" "$org/homelab/.git"; or exit 1
+set -l selected (__repo_complete_resolve_repo_path homelab)
+repo homelab >/dev/null; or exit 1
+if test "$PWD" != "$org/homelab"; or test "$selected" != "$org/homelab"
+    echo "Expected $org/homelab, got $PWD for navigation and $selected for completion" >&2
+    exit 1
+end
