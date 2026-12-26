@@ -19,7 +19,7 @@ repo <repo-path|repo-query> <branch>
 - `repo <repo-url>`:
   Clone the repository into `~/Developer/<host>/<path>` when it is missing, then `cd` into it.
 - `repo <repo-path>`:
-  Change into an existing local repository path.
+  Enter a repository by absolute path or by its path relative to `~/Developer`.
 - `repo <repo-query>`:
   Search by repository name or relative path, ignoring case. A single match opens directly. For multiple matches, type to filter the list, use ↑ and ↓ to select a repository, then press Enter to open it or Esc to cancel.
 - `repo <repo-path|repo-query> <branch>`:
@@ -51,6 +51,8 @@ repo fisher feature/login
 - The clone base directory is hard-coded to `~/Developer`.
 - URL inputs are converted to a local path by stripping the protocol or SSH prefix and removing the trailing `.git`.
 - Local repo discovery follows symlinked directories under `~/Developer`.
+- Repository names are resolved under `~/Developer`. A same-named folder in the current directory has no effect on the search.
+- A full repository name or relative path takes priority. Otherwise, the list includes every path containing the query. For example, `repo signature` matches both `check_signature_format` and `mail-signatures`.
 - The same selection prompt applies before opening a worktree. In scripts, with redirected input, or without `fzf`, an ambiguous query lists the matches and returns a nonzero status without changing directories.
 - Worktree creation delegates to `git worktree add`, so branch handling follows Git's normal rules.
 - Because `repo` performs `cd`, it is only useful as a shell function, not as an external script.

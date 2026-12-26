@@ -110,13 +110,13 @@ function __repo_resolve_repo_paths
     set -l repo_input $argv[1]
     set -l base_dir $argv[2]
 
-    if test -d "$repo_input"
+    if string match -q '/*' -- "$repo_input"; and test -d "$repo_input"
         echo $repo_input
         return 0
     end
 
     set -l rooted_repo_path "$base_dir/$repo_input"
-    if test -d "$rooted_repo_path"
+    if test -e "$rooted_repo_path/.git"
         echo $rooted_repo_path
         return 0
     end
@@ -130,8 +130,7 @@ function __repo_resolve_repo_paths
         string match -rq -- "$pattern" "$relative_path"; or continue
 
         set -l name (path basename -- "$relative_path")
-        set -l tokens (string replace -ra '[-_]+' '\n' -- "$name")
-        if test "$relative_path" = "$query"; or test "$name" = "$query"; or contains -- "$query" $tokens
+        if test "$relative_path" = "$query"; or test "$name" = "$query"
             set -a exact "$repo_path"
         else
             set -a partial "$repo_path"
